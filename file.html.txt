@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clash Royale Deste Analiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <section class="hero">
+      <div class="badge">⚔️ Clash Royale Yardımcı Aracı</div>
+      <h1>Karşı Deste Analiz Sitesi</h1>
+      <p>
+        Rakibinin destesindeki 8 kartı seç, uygulama sana rakibin arketipini,
+        güçlü ve zayıf yönlerini, ayrıca önerilen karşı desteyi göstersin.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Rakip Destesini Seç</h2>
+          <p>Toplam 8 kart seçmelisin.</p>
+        </div>
+
+        <div class="deck-counter">
+          <span id="deckCount">0</span>/8
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-category="all">Tümü</button>
+        <button class="tab" data-category="tank">Tanklar</button>
+        <button class="tab" data-category="air">Hava</button>
+        <button class="tab" data-category="spell">Büyüler</button>
+        <button class="tab" data-category="building">Binalar</button>
+        <button class="tab" data-category="swarm">Sürü</button>
+        <button class="tab" data-category="support">Destek</button>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="selected-area">
+        <h3>Seçilen Kartlar</h3>
+        <div class="selected-cards" id="selectedCards">
+          <span class="empty-text">Henüz kart seçilmedi.</span>
+        </div>
+      </div>
+
+      <button id="analyzeBtn" class="analyze-btn" disabled>
+        Desteyi Analiz Et
+      </button>
+    </section>
+
+    <section class="results" id="results">
+      <div class="result-title">
+        <h2>Analiz Sonuçları</h2>
+        <span id="archetypeLabel">-</span>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-card danger">
+          <h3>Rakibin Zayıf Noktaları</h3>
+          <ul id="weaknessList"></ul>
+        </article>
+
+        <article class="result-card success">
+          <h3>Rakibin Güçlü Yönleri</h3>
+          <ul id="strengthList"></ul>
+        </article>
+      </div>
+
+      <article class="counter-deck">
+        <div class="counter-header">
+          <div>
+            <h3>Önerilen Karşı Deste</h3>
+            <p>Bu deste rakibin arketipine göre otomatik önerilir.</p>
+          </div>
+          <span id="elixirCost"></span>
+        </div>
+
+        <div class="counter-cards" id="counterCards"></div>
+      </article>
+
+      <article class="strategy-box">
+        <h3>Oynanış Stratejisi</h3>
+        <p id="strategyText"></p>
+      </article>
+
+      <article class="meter-box">
+        <h3>Tahmini Matchup Avantajı</h3>
+
+        <div class="meter">
+          <div class="meter-indicator" id="meterIndicator"></div>
+        </div>
+
+        <div class="meter-labels">
+          <span>Zor</span>
+          <span>Dengeli</span>
+          <span>Avantajlı</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
